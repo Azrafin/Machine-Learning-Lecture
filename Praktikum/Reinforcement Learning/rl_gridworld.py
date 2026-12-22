@@ -3,10 +3,6 @@ import numpy as np
 import pygame
 import matplotlib.pyplot as plt
 
-
-# ==========================================
-# 1. ENVIRONMENT (Grid World 6x6)
-# ==========================================
 class GridWorldEnv:
     def __init__(self):
         self.rows = 6
@@ -64,10 +60,6 @@ class GridWorldEnv:
         self.state = next_state
         return self._state_to_idx(self.state), reward, done
 
-
-# ==========================================
-# 2. AGENT (Tabular Q-Learning)
-# ==========================================
 class QLearningAgent:
     def __init__(
         self,
@@ -187,9 +179,6 @@ def plot_training_curve(rewards, steps):
     plt.close()
 
 
-# ==========================================
-# 4. VISUALISASI PYGAME
-# ==========================================
 def run_pygame_demo(env, agent):
     pygame.init()
     cell_size = 90
@@ -298,9 +287,7 @@ def run_pygame_demo(env, agent):
     pygame.quit()
 
 
-# ==========================================
-# 5. ENTRY POINT
-# ==========================================
+
 if __name__ == "__main__":
     np.random.seed(42)
     env = GridWorldEnv()
